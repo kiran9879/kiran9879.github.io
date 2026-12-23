@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiran Patel · Voice AI, Twilio and Automation Developer</title>
+<meta name="description" content="Kiran Patel builds AI voice agents, Twilio voice, SMS and WhatsApp systems, and the CRM, EHR and n8n automations behind them. 15+ years, remote from Surat, India.">
+<meta property="og:title" content="Kiran Patel · Voice AI, Twilio and Automation Developer">
+<meta property="og:description" content="AI voice agents, Twilio voice, SMS and WhatsApp, LLM agents and n8n automation. 15+ years, working remotely with US clients.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://kiran9879.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232079c7'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --body: #4a4a4f;
+    --muted: #6b6b72;
+    --line: #e4e6ea;
+    --bg: #ffffff;
+    --panel: #f6f8fb;
+    --accent: #2079c7;
+    --accent-ink: #165a96;
+    --chip: #eef4fb;
+    --chip-ink: #1f4f7d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f2f3f5;
+      --body: #c9ccd2;
+      --muted: #9aa0a8;
+      --line: #2c3037;
+      --bg: #121417;
+      --panel: #1a1d22;
+      --accent: #5aa7ec;
+      --accent-ink: #8cc4f5;
+      --chip: #1d2a38;
+      --chip-ink: #b9d8f5;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.6;
+    color: var(--body); background: var(--bg);
+  }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-ink); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px;
+  }
+  h1 {
+    font-family: "Merriweather", Georgia, serif; font-weight: 700;
+    font-size: clamp(38px, 6vw, 56px); line-height: 1.1; color: var(--ink);
+  }
+  .tagline {
+    font-family: "Merriweather", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 22px); line-height: 1.5; color: var(--ink);
+    margin-top: 14px; max-width: 760px;
+  }
+  .intro { margin-top: 16px; max-width: 720px; }
+  .meta { margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--bg);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  /* Stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    margin: 40px 0 8px;
+  }
+  .stat { background: var(--panel); padding: 18px 16px; }
+  .stat b {
+    display: block; font-family: "Merriweather", Georgia, serif; font-size: 24px; line-height: 1.2; color: var(--ink);
+  }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 56px 0 8px; }
+  h2 {
+    font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .lede { font-family: "Merriweather", Georgia, serif; font-size: 20px; color: var(--ink); margin-bottom: 28px; max-width: 760px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .group { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--bg); }
+  .group h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .group p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .chips li {
+    font-size: 13.5px; line-height: 1.3; padding: 6px 11px; border-radius: 999px;
+    background: var(--chip); color: var(--chip-ink);
+  }
+
+  /* Work */
+  .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 22px; background: var(--panel); }
+  .card h3 { font-family: "Merriweather", Georgia, serif; font-size: 18px; line-height: 1.35; color: var(--ink); }
+  .card .when { font-size: 13px; font-weight: 600; color: var(--muted); margin: 4px 0 10px; }
+  .card ul { padding-left: 18px; font-size: 15px; }
+  .card li + li { margin-top: 6px; }
+  .card.wide { grid-column: 1 / -1; }
+  .card.wide ul { columns: 2; column-gap: 32px; }
+  .card.wide li { break-inside: avoid; }
+
+  /* Upwork */
+  .upwork { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: stretch; }
+  blockquote {
+    font-family: "Merriweather", Georgia, serif; font-size: 19px; line-height: 1.55; color: var(--ink);
+    border-left: 4px solid var(--accent); padding: 6px 0 6px 20px;
+  }
+  blockquote cite { display: block; margin-top: 10px; font-family: "Open Sans", sans-serif; font-style: normal; font-size: 14px; color: var(--muted); }
+
+  /* Facts */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .facts .card h3 { font-family: "Open Sans", sans-serif; font-size: 15px; font-weight: 700; }
+  .facts .card p { font-size: 15px; margin-top: 6px; }
+
+  footer { margin-top: 64px; padding: 40px 0 56px; border-top: 1px solid var(--line); }
+  footer .lede { margin-bottom: 0; }
+
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats .stat:last-child { grid-column: 1 / -1; }
+    .skills, .work, .upwork, .facts { grid-template-columns: 1fr; }
+    .card.wide ul { columns: 1; }
+  }
+  @media (max-width: 480px) {
+    header { padding-top: 48px; }
+    .wrap { padding: 0 18px; }
+    .btn { flex: 1 1 auto; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Remote · Surat, India · 15+ years</p>
+    <h1>Kiran Patel</h1>
+    <p class="tagline">Voice AI, Twilio and automation developer.</p>
+    <p class="intro">I build phone and messaging systems that talk, listen and book: AI voice agents, IVRs, SMS and WhatsApp flows, and the CRM and EHR integrations behind them. I work remotely with US clients and have worked with Twilio for more than 14 years.</p>
+    <nav class="links" aria-label="Profiles">
+      <a class="btn primary" href="https://www.upwork.com/freelancers/~017470af18e0170f01" rel="me">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+        Hire me on Upwork
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/kirantwilio" rel="me">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn" href="https://github.com/kiran9879" rel="me">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+    </nav>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>15+ yrs</b><span>building software</span></div>
+      <div class="stat" role="listitem"><b>14+ yrs</b><span>working with Twilio</span></div>
+      <div class="stat" role="listitem"><b>5.0 ★</b><span>Upwork rating, 19 reviews</span></div>
+      <div class="stat" role="listitem"><b>1,100+</b><span>hours on Upwork</span></div>
+      <div class="stat" role="listitem"><b>3M+</b><span>Android app downloads</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <p class="lede">Everything I work with, grouped by what it's for.</p>
+    <div class="skills">
+
+      <div class="group">
+        <h3>Voice AI and telephony</h3>
+        <p>Calls that answer, route, record and understand.</p>
+        <ul class="chips">
+          <li>OpenAI Realtime Voice</li><li>Twilio Programmable Voice</li><li>Dynamic IVR</li><li>Live call transcription (AWS, Azure)</li>
+          <li>SIP and VoIP</li><li>Call routing</li><li>Conference calls</li><li>Call recording</li><li>Voicemail</li>
+          <li>Call tracking</li><li>Click-to-call</li><li>Browser dialer (Voice JS SDK)</li><li>Mobile VoIP calling</li>
+          <li>Missed-call text-back</li><li>ElevenLabs</li><li>Chatterbox TTS</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>SMS, WhatsApp and messaging</h3>
+        <p>Two-way texting, reminders and campaigns that stay compliant.</p>
+        <ul class="chips">
+          <li>Twilio SMS</li><li>WhatsApp</li><li>Chat</li><li>Messaging Services</li><li>A2P 10DLC</li><li>Trust Hub</li>
+          <li>Appointment reminders</li><li>Text campaigns</li><li>AI SMS assistants</li><li>SendGrid email</li><li>RingCentral fax</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Twilio platform and support</h3>
+        <p>Running Twilio in production, not just building on it.</p>
+        <ul class="chips">
+          <li>Implementation</li><li>Debugging calls, SMS and WhatsApp</li><li>Production support</li><li>Subaccounts</li>
+          <li>Number purchase and release automation</li><li>Push credentials</li><li>Webhooks</li><li>Compliance setup</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>AI and LLM agents</h3>
+        <p>Agents that act, checked before they ship.</p>
+        <ul class="chips">
+          <li>OpenAI API</li><li>Claude API</li><li>LLM agents</li><li>Chatbots</li><li>Tool calling</li>
+          <li>Critic and human-approval loops</li><li>Local models (Ollama)</li><li>Evaluation and out-of-sample testing</li><li>Claude Code</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Automation and integration</h3>
+        <p>Connecting phones, forms, CRMs and records.</p>
+        <ul class="chips">
+          <li>n8n</li><li>REST APIs</li><li>Webhooks</li><li>HubSpot CRM</li><li>DrChrono EHR</li><li>Infinx prior authorization</li>
+          <li>Azure Service Bus</li><li>Airbyte</li><li>Metabase</li><li>Data sync and deduplication</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Backend and cloud</h3>
+        <p>The services everything else runs on.</p>
+        <ul class="chips">
+          <li>C#</li><li>.NET Core</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>ASP.NET Web API</li><li>Python</li><li>Flask</li>
+          <li>PHP</li><li>CodeIgniter</li><li>MySQL</li><li>Azure Functions</li><li>Azure SQL</li><li>Azure DevOps</li>
+          <li>Server setup and SSL</li><li>Caching for high-traffic sites</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Web and mobile</h3>
+        <p>Front ends and apps people actually use.</p>
+        <ul class="chips">
+          <li>React</li><li>Redux</li><li>Ant Design</li><li>React-Bootstrap</li><li>Android (Java)</li><li>Kotlin</li><li>Google Play publishing</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Healthcare and compliance</h3>
+        <p>Careful with patient data by default.</p>
+        <ul class="chips">
+          <li>HIPAA (certified)</li><li>PHI kept out of logs</li><li>CPT and ICD-10 data</li><li>Prior authorization workflows</li>
+          <li>Clinical orders and referrals</li><li>Messaging compliance</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">What I've built</h2>
+    <p class="lede">Recent work for clients and my own products.</p>
+    <div class="work">
+
+      <article class="card">
+        <h3>Voice AI on an enterprise call platform</h3>
+        <p class="when">US enterprise client · 2020 – present</p>
+        <ul>
+          <li>Own a Twilio platform handling thousands of API-driven calls a day, with a dynamic IVR.</li>
+          <li>Added OpenAI Realtime Voice and live call transcription (AWS and Azure).</li>
+          <li>Voice, SMS, WhatsApp, SIP, subaccounts and A2P compliance, plus debugging and production support.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Patient messaging and clinical automation</h3>
+        <p class="when">Multi-site US pain management practice · 2023 – present</p>
+        <ul>
+          <li>AI SMS assistant that follows up on missed appointments and rebooks patients into open slots.</li>
+          <li>Prior authorization, clinical orders and referral faxes automated between the EHR, HubSpot and partners.</li>
+          <li>Moved clinical-note processing from PHP to n8n behind a pilot and a one-switch rollback; reporting warehouse on Azure SQL.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>RingTab: a phone CRM on your own Twilio account</h3>
+        <p class="when">My product · <a href="https://ringtab.app">ringtab.app</a></p>
+        <ul>
+          <li>IVR, team routing, voicemail tickets, call recording and real-time transcripts.</li>
+          <li>Missed-call text-back.</li>
+          <li>Web app, API and an Android app on Google Play.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>LLM agents with checks built in</h3>
+        <p class="when">My own systems · 2025 – present</p>
+        <ul>
+          <li>16 scheduled agents with shared rules, a critic and human approval.</li>
+          <li>Work routed across a local model, Claude Haiku and Claude Sonnet: 13,000+ unattended runs.</li>
+          <li>Results tested out of sample before anyone acts on them.</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h3>Twilio projects for Upwork clients</h3>
+        <p class="when">Freelance · Voice, SMS and WhatsApp in PHP, Python, C# and Android</p>
+        <ul>
+          <li>Appointment reminder apps.</li>
+          <li>Message service and campaign setup.</li>
+          <li>Call tracking and click-to-call.</li>
+          <li>A browser dialer that makes and takes calls and texts.</li>
+          <li>PIN-secured conference calls managed from a web page (Python Flask).</li>
+          <li>Daily check-in calls that record and translate callers' answers.</li>
+          <li>A resume builder that collects answers by phone, with reminder calls and texts.</li>
+          <li>Market-update calls and two-way SMS for subscribers, from a C# desktop app.</li>
+          <li>An Android service that forwards incoming SMS abroad.</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h3>Apps and websites at scale</h3>
+        <p class="when">Founder and CTO of my own app studio · 2012 – 2020</p>
+        <ul>
+          <li>Led a team of 10.</li>
+          <li>Android apps with 3M+ downloads.</li>
+          <li>Web platforms serving up to 120k users a day, with server, database and cache tuning.</li>
+          <li>I also run <a href="https://compare.pricesofindia.com/">PricesOfIndia</a>, a car and bike price comparison site.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="upwork" aria-labelledby="upwork-h">
+    <h2 id="upwork-h">On Upwork</h2>
+    <div class="upwork">
+      <blockquote>
+        “Kiran is the best… completed quickly and expertly.”
+        <cite>Client review, Appointment Reminder Application, December 2023</cite>
+      </blockquote>
+      <div class="card">
+        <h3>Expert-Vetted, 5.0 from 19 reviews</h3>
+        <p class="when">20+ jobs · 1,100+ hours</p>
+        <ul>
+          <li>Twilio Voice, SMS, WhatsApp and chat</li>
+          <li>Full-stack .NET, PHP and React</li>
+        </ul>
+        <p style="margin-top:14px"><a href="https://www.upwork.com/freelancers/~017470af18e0170f01">See my Upwork profile and reviews →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="more" aria-labelledby="more-h">
+    <h2 id="more-h">Certification, education and languages</h2>
+    <div class="facts">
+      <div class="card">
+        <h3>Certification</h3>
+        <p>HIPAA for Business Associates, HIPAA Exams Inc. (IACET accredited), 2022</p>
+      </div>
+      <div class="card">
+        <h3>Education</h3>
+        <p>MSc IT, DAIICT, Gandhinagar (2011)<br>BSc IT, VNSGU, Surat (2009)</p>
+      </div>
+      <div class="card">
+        <h3>Languages</h3>
+        <p>English, Hindi, Gujarati</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="lede">Need a voice agent, a Twilio fix or an automation built? Reach me on <a href="https://www.upwork.com/freelancers/~017470af18e0170f01">Upwork</a> or <a href="https://www.linkedin.com/in/kirantwilio">LinkedIn</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
